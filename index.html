@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2027 Tracker</title>
+  <link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body>
+  <div class="viz-root">
+    <header class="top">
+      <div>
+        <h1>2027 Tracker</h1>
+        <p class="sub">Présidentielle 2027 · intentions de vote des Français, mises à jour automatiquement à partir des sondages publiés.</p>
+      </div>
+      <div class="status">
+        <span id="status" class="pill">Chargement…</span>
+        <button id="refresh" type="button">Actualiser</button>
+      </div>
+    </header>
+
+    <nav class="filters" aria-label="Filtres">
+      <div class="seg" role="group" aria-label="Période" id="period">
+        <button type="button" data-days="90">3 mois</button>
+        <button type="button" data-days="182" class="on">6 mois</button>
+        <button type="button" data-days="365">1 an</button>
+        <button type="button" data-days="0">Tout</button>
+      </div>
+      <details class="dropdown" id="inst-filter">
+        <summary>Instituts : <span id="inst-summary">tous</span></summary>
+        <div class="dropdown-body" id="inst-list"></div>
+      </details>
+    </nav>
+
+    <main id="main" class="loading">
+      <section class="grid2">
+        <article class="card" id="latest">
+          <h2>Dernier sondage publié <span id="new-badge" class="badge" hidden>Nouveau</span></h2>
+          <div id="latest-meta" class="meta"></div>
+          <div id="latest-tabs" class="tabs" role="tablist"></div>
+          <div id="latest-bars" class="bars"></div>
+        </article>
+        <article class="card" id="ranking">
+          <h2>Moyenne des sondages <span class="muted" id="avg-window"></span></h2>
+          <p class="note">Moyenne de tous les sondages des 30 derniers jours, toutes hypothèses confondues. Évolution par rapport aux 30 jours précédents.</p>
+          <div class="table-scroll"><table class="tbl" id="rank-table"></table></div>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2>Évolution des intentions de vote · 1ᵉʳ tour</h2>
+        <p class="note">Ligne : moyenne mobile sur 30 jours. Points : chaque sondage (moyenne de ses hypothèses). Cliquez un nom pour l'afficher ou le masquer.</p>
+        <div id="legend" class="legend"></div>
+        <div class="chart-wrap tall"><canvas id="trend"></canvas></div>
+      </section>
+
+      <section class="card">
+        <h2>Suivi candidat par candidat</h2>
+        <p class="note">Même échelle pour tous : les panneaux se comparent directement.</p>
+        <div id="multiples" class="multiples"></div>
+      </section>
+
+      <section class="card">
+        <h2>Second tour</h2>
+        <div class="row">
+          <label for="duel">Duel testé :</label>
+          <select id="duel"></select>
+          <span id="duel-latest" class="meta inline"></span>
+        </div>
+        <div class="chart-wrap"><canvas id="duel-chart"></canvas></div>
+        <h3>Derniers résultats par duel</h3>
+        <div class="table-scroll"><table class="tbl" id="duel-table"></table></div>
+      </section>
+
+      <section class="card">
+        <h2>Tous les sondages du 1ᵉʳ tour</h2>
+        <p class="note">Hypothèse principale (la première testée) de chaque sondage. Le lien « Notice » ouvre la source officielle.</p>
+        <div class="table-scroll"><table class="tbl" id="poll-table"></table></div>
+      </section>
+    </main>
+
+    <footer>
+      <p><strong>Source :</strong> la page Wikipédia « <a href="https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027" target="_blank" rel="noopener">Liste de sondages sur l'élection présidentielle française de 2027</a> », qui recense les sondages des instituts (Ifop, Elabe, Ipsos, Odoxa, Harris/Toluna, OpinionWay, Cluster17, YouGov…). Leurs notices sont déposées auprès de la <a href="https://www.commission-des-sondages.fr/" target="_blank" rel="noopener">Commission des sondages</a>.</p>
+      <p><strong>À savoir :</strong> un sondage est une photographie, pas une prédiction. La marge d'erreur est d'environ ±2 à 3 points pour un échantillon de 1 000 personnes. La page vérifie s'il y a du nouveau toutes les 30 minutes tant qu'elle est ouverte.</p>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/parser.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
+</body>
+</html>
